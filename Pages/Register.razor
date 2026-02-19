@@ -1,0 +1,55 @@
+@page "/events/{id}/register"
+
+@inject EventEase_app.Services.RegistrationService RegistrationService
+@inject EventEase_app.Services.UserSessionService Session
+
+<h3>Register for Event</h3>
+
+<p>Registering for event ID: @id</p>
+
+<EditForm Model="form" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="mb-2">
+        <label class="form-label">Name</label>
+        <InputText id="name" @bind-Value="form.Name" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label class="form-label">Email</label>
+        <InputText id="email" @bind-Value="form.Email" class="form-control" />
+    </div>
+
+    <button class="btn btn-primary" type="submit">Submit</button>
+</EditForm>
+
+<div class="mt-3">
+    <NavLink class="btn btn-link" href="@($"/events/{id}")">Back to event details</NavLink>
+</div>
+
+@if (submitted)
+{
+    <div class="alert alert-success mt-2">Registration submitted. Thank you!</div>
+}
+
+@code {
+    [Parameter]
+    public string id { get; set; } = string.Empty;
+
+    EventEase_app.Models.RegistrationModel form = new();
+    bool submitted = false;
+
+    void HandleValidSubmit()
+    {
+        // persist registration and update session
+        RegistrationService.Register(id, form);
+        submitted = true;
+
+        // set the session user to the registrant's name if not set
+        if (!Session.IsLoggedIn && !string.IsNullOrWhiteSpace(form.Name))
+        {
+            Session.Login(form.Name);
+        }
+    }
+}

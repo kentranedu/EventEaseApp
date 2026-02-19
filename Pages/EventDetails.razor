@@ -1,0 +1,64 @@
+@page "/events/{id}"
+
+<h3>Event Details</h3>
+
+@if (eventModel == null)
+{
+    <div class="alert alert-warning">
+        <p>Event not found.</p>
+        <NavLink class="btn btn-link" href="@($"/events")">Back to Events</NavLink>
+    </div>
+}
+else
+{
+    <div class="mb-2">
+        <NavLink class="btn btn-outline-secondary btn-sm me-2" href="@($"/events")">Back to Events</NavLink>
+        <NavLink class="btn btn-outline-secondary btn-sm" href="@($"/events/{id}/register")">Register</NavLink>
+    </div>
+    <h4>@eventModel.Name</h4>
+    <p>@eventModel.Date.ToString("F")</p>
+    <p>@eventModel.Location</p>
+    <div class="mt-2 mb-2">
+        <strong>Attendees:</strong> @attendees.Count
+        <NavLink class="btn btn-primary btn-sm ms-3" href="@($"/events/{id}/register")">Register</NavLink>
+    </div>
+
+    @if (attendees.Any())
+    {
+        <ul class="list-group">
+            @foreach (var a in attendees)
+            {
+                <li class="list-group-item">@a.Name &lt;@a.Email&gt; - @a.RegisteredAt.ToLocalTime().ToString("g")</li>
+            }
+        </ul>
+    }
+}
+
+@code {
+    [Parameter]
+    public string id { get; set; } = string.Empty;
+
+    [Inject]
+    public EventService EventService { get; set; } = null!;
+
+    [Inject]
+    public RegistrationService RegistrationService { get; set; } = null!;
+
+    EventModel? eventModel;
+    IReadOnlyList<EventEase_app.Models.RegistrationModel> attendees = Array.Empty<EventEase_app.Models.RegistrationModel>();
+
+    protected override void OnParametersSet()
+    {
+        // Load the event from the shared service using the route parameter
+        eventModel = EventService.GetById(id);
+
+        if (eventModel != null)
+        {
+            attendees = RegistrationService.GetRegistrations(id);
+        }
+        else
+        {
+            attendees = Array.Empty<EventEase_app.Models.RegistrationModel>();
+        }
+    }
+}

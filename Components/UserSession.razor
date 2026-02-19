@@ -1,0 +1,32 @@
+@inject EventEase_app.Services.UserSessionService Session
+
+<div class="user-session p-2">
+    @if (Session.IsLoggedIn)
+    {
+        <div>
+            <strong>Signed in as:</strong> @Session.CurrentUserName
+            <button class="btn btn-link btn-sm ms-2" @onclick="Logout">Logout</button>
+        </div>
+    }
+    else
+    {
+        <div class="d-flex">
+            <input class="form-control form-control-sm me-2" placeholder="Your name" @bind="name" />
+            <button class="btn btn-primary btn-sm" @onclick="Login">Sign In</button>
+        </div>
+    }
+</div>
+
+@code {
+    string name = string.Empty;
+
+    void Login()
+    {
+        if (!string.IsNullOrWhiteSpace(name))
+        {
+            Session.Login(name);
+        }
+    }
+
+    void Logout() => Session.Logout();
+}

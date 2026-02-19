@@ -1,0 +1,13 @@
+.event-card .card[b-lo768e808y] {
+  margin: 0.5rem 0;
+  border-radius: 6px;
+  border: 1px solid #e6e6e6;
+  transition: box-shadow .15s ease-in-out;
+}
+.event-card .card:hover[b-lo768e808y] {
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+}
+.card-body[b-lo768e808y] { padding: 0.75rem; }
+.card-title[b-lo768e808y] { margin: 0 0 0.35rem 0; font-weight: 600; }
+.card-text[b-lo768e808y] { margin: 0; color: #444; font-size: 0.95rem; }
+.card-link[b-lo768e808y] { text-decoration: none; color: inherit; display: block; }

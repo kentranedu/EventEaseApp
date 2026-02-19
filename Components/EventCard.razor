@@ -1,0 +1,27 @@
+@using Microsoft.AspNetCore.Components
+
+<div class="event-card">
+    <NavLink class="card-link" href="@($"/events/{EventId}")">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">@(!string.IsNullOrWhiteSpace(EventName) ? EventName : "Untitled event")</h5>
+                <p class="card-text">@((EventDate == default) ? "Date TBA" : EventDate.ToString("MMMM d, yyyy h:mm tt"))</p>
+                <p class="card-text">@(!string.IsNullOrWhiteSpace(Location) ? Location : "Location TBA")</p>
+            </div>
+        </div>
+    </NavLink>
+</div>
+
+@code {
+    [Parameter]
+    public string EventId { get; set; } = string.Empty;
+
+    [Parameter]
+    public string EventName { get; set; } = string.Empty;
+
+    [Parameter]
+    public DateTime EventDate { get; set; } = DateTime.Now;
+
+    [Parameter]
+    public string Location { get; set; } = string.Empty;
+}

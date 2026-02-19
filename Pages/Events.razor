@@ -1,0 +1,26 @@
+@page "/events"
+
+<h3>Events</h3>
+
+@if (EventList == null || EventList.Count == 0)
+{
+    <p>No events available.</p>
+}
+else
+{
+    <Virtualize Items="EventList" Context="e" TItem="EventModel">
+        <EventCard EventId="@e.Id" EventName="@e.Name" EventDate="@e.Date" Location="@e.Location" />
+    </Virtualize>
+}
+
+@code {
+    [Inject]
+    public EventService EventService { get; set; } = null!;
+
+    List<EventModel>? EventList;
+
+    protected override void OnInitialized()
+    {
+        EventList = EventService.GetAll().ToList();
+    }
+}
